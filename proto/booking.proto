@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package courtbooking.v1;
+
+option java_multiple_files = true;
+option java_package = "com.courtbooking.proto.v1";
+option java_outer_classname = "BookingProto";
+
+// Internal/typed contract for booking operations.
+// The Vue frontend uses REST; this gRPC API is intended for service-to-service or CLI/worker clients.
+service BookingService {
+  rpc ListCourts(ListCourtsRequest) returns (ListCourtsResponse);
+  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);
+  rpc CreateBooking(CreateBookingRequest) returns (BookingResponse);
+  rpc CancelBooking(CancelBookingRequest) returns (CancelBookingResponse);
+  rpc ListUpcomingBookings(ListUpcomingBookingsRequest) returns (ListUpcomingBookingsResponse);
+}
+
+message Empty {}
+
+message Court {
+  string id = 1;
+  string name = 2;
+  string surface = 3; // e.g. CLAY, HARD, GRASS
+  bool indoor = 4;
+  bool active = 5;
+}
+
+message Booking {
+  string id = 1;
+  string court_id = 2;
+  string member_name = 3;
+  string date = 4;       // ISO-8601 date (YYYY-MM-DD)
+  string start_time = 5; // HH:mm (24h)
+  string end_time = 6;   // HH:mm (24h)
+  string status = 7;     // CONFIRMED, CANCELLED
+}
+
+message ListCourtsRequest {}
+
+message ListCourtsResponse {
+  repeated Court courts = 1;
+}
+
+message CheckAvailabilityRequest {
+  string date = 1; // ISO-8601 date
+}
+
+message AvailabilitySlot {
+  string court_id = 1;
+  string start_time = 2;
+  string end_time = 3;
+  bool available = 4;
+}
+
+message CheckAvailabilityResponse {
+  string date = 1;
+  repeated AvailabilitySlot slots = 2;
+}
+
+message CreateBookingRequest {
+  string court_id = 1;
+  string member_name = 2;
+  string date = 3;
+  string start_time = 4; // 60-minute slot start
+}
+
+message BookingResponse {
+  Booking booking = 1;
+}
+
+message CancelBookingRequest {
+  string booking_id = 1;
+}
+
+message CancelBookingResponse {
+  bool cancelled = 1;
+}
+
+message ListUpcomingBookingsRequest {
+  string from_date = 1; // inclusive, ISO-8601 date
+  int32 limit = 2;
+}
+
+message ListUpcomingBookingsResponse {
+  repeated Booking bookings = 1;
+}
