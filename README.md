@@ -80,13 +80,13 @@ cd backend
 ```
 
 Backend endpoints:
-- REST: `http://localhost:8080`
+- REST: `http://localhost:8081`
 - gRPC: `localhost:9090`
 
 Health check:
 
 ```bash
-curl http://localhost:8080/api/health
+curl http://localhost:8081/api/health
 ```
 
 ### 3) Run the frontend
@@ -99,7 +99,7 @@ npm run dev
 
 Frontend: `http://localhost:5173`
 
-The frontend reads the API base URL from `VITE_API_BASE_URL` (defaults to `http://localhost:8080`).
+The frontend reads the API base URL from `VITE_API_BASE_URL` (defaults to `http://localhost:8081`).
 
 ## REST API (MVP)
 
@@ -112,7 +112,7 @@ The frontend reads the API base URL from `VITE_API_BASE_URL` (defaults to `http:
 Example:
 
 ```bash
-curl -X POST http://localhost:8080/api/bookings \
+curl -X POST http://localhost:8081/api/bookings \
   -H "Content-Type: application/json" \
   -d '{
     "courtId": "11111111-1111-1111-1111-111111111111",
@@ -143,7 +143,7 @@ docker compose up --build
 
 Services:
 - Frontend: `http://localhost:5173`
-- Backend REST: `http://localhost:8080`
+- Backend REST: `http://localhost:8081`
 - Backend gRPC: `localhost:9090`
 - Postgres: `localhost:5432`
 
