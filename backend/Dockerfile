@@ -1,5 +1,5 @@
 # Build stage
-FROM gradle:8.10.2-jdk21 AS build
+FROM gradle:8.14.9-jdk21 AS build
 WORKDIR /workspace
 
 # Copy only build files first for better layer caching
