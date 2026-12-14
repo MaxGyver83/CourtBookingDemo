@@ -20,7 +20,7 @@ Clubs can manage courts and let members book fixed 60-minute slots. The MVP focu
 - Cancel a booking
 - List bookings for a selected date
 
-### Business rule (important)
+### Business rule
 Double bookings are prevented at both levels:
 - application check (friendly error)
 - database constraint (race-condition safe, partial unique index for `CONFIRMED` bookings)
@@ -155,13 +155,3 @@ Backend tests (uses H2 in test profile):
 cd backend
 ./gradlew test
 ```
-
-## Notes / next steps
-
-This scaffold is meant to be extended. Good next steps for a production-ready version:
-- Authentication/authorization (member vs. admin roles)
-- Configurable opening hours and slot lengths
-- Club/tenant support (SaaS/multi-tenant)
-- Booking rules (max active bookings, cancellation window)
-- Notifications/reminders (worker consuming gRPC or events)
-- CI, linting/formatting, and integration tests with Testcontainers/Postgres
